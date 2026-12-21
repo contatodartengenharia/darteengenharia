@@ -91,7 +91,7 @@ export function Footer() {
             ))}
           </nav>
           <p className="text-[0.65rem] text-white/25 tracking-[0.04em]">
-            © 2024 DARTE Engenharia. Todos os direitos reservados.
+            © {new Date().getFullYear()} DARTE Engenharia. Todos os direitos reservados.
           </p>
         </div>
       </div>

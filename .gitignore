@@ -43,3 +43,7 @@ node_modules/.tmp/
 
 # Vercel
 .vercel/
+
+# Pacote de publicação e código do painel
+darte-hostinger.zip
+.setup-code

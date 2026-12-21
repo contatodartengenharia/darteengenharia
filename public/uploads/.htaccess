@@ -1,0 +1,5 @@
+# Somente imagens nesta pasta: nada é executado.
+Options -Indexes -ExecCGI
+<FilesMatch "(?i)\.(php\d?|phtml|phar|cgi|pl|py)$">
+  Require all denied
+</FilesMatch>

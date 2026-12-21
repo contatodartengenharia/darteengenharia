@@ -8,8 +8,8 @@ interface Props {
 }
 
 export function SEO({ description, ogImage, canonical }: Props) {
-  const fullTitle = ` D'ARTE Engenharia`
-  const baseUrl = 'https://darte.eng.br'
+  const fullTitle = "D'ARTE Engenharia"
+  const baseUrl = import.meta.env.VITE_SITE_URL
 
   return (
     <Helmet>

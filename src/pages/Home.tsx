@@ -2,6 +2,7 @@ import { SEO } from '@/seo/SEO'
 import { Hero } from '@/components/sections/Hero'
 import { Services } from '@/components/sections/Services'
 import { Experience } from '@/components/sections/Experience'
+import { Contact } from '@/components/sections/Contact'
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Experience />
+        <Contact />
       </main>
     </>
   )

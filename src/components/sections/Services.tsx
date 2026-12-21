@@ -4,17 +4,22 @@ import { X, CheckCircle2 } from 'lucide-react'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { fadeUp, staggerContainer } from '@/animations/variants'
-import { SERVICES, CONTACT } from '@/data/services'
+import { CONTACT } from '@/data/services'
+import { useContent } from '@/hooks/useContent'
 import iconVistoria    from '@/assets/images/icon-vistoria-imoveis.png'
 import iconAcompanha   from '@/assets/images/icon-acompanhamento-obras.png'
 import iconInspecao    from '@/assets/images/icon-inspecao-predial.png'
 import iconConsultoria from '@/assets/images/icon-consultoria-reforma.png'
 import iconOrcamento   from '@/assets/images/icon-orcamento-obra.png'
 import iconRegulariza  from '@/assets/images/icon-regularizacao-imoveis.png'
-const PNG_ICONS = [
-  iconVistoria, iconAcompanha, iconInspecao,
-  iconConsultoria, iconOrcamento, iconRegulariza,
-]
+const ICONS: Record<string, string> = {
+  'vistoria-imoveis': iconVistoria,
+  'acompanhamento-obras': iconAcompanha,
+  'inspecao-predial': iconInspecao,
+  'consultoria-reforma': iconConsultoria,
+  'orcamento-obra': iconOrcamento,
+  'regularizacao-imoveis': iconRegulariza,
+}
 
 const WA_MSG = (title: string) =>
   `${CONTACT.whatsapp}?text=Olá!%20Tenho%20interesse%20no%20serviço%20de%20${encodeURIComponent(title)}.`
@@ -24,8 +29,9 @@ export function Services() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-8% 0px' })
 
-  const selected = SERVICES.find(s => s.id === selectedId) ?? null
-  const others = SERVICES.filter(s => s.id !== selectedId)
+  const { services } = useContent()
+  const selected = services.find(s => s.id === selectedId) ?? null
+  const others = services.filter(s => s.id !== selectedId)
 
   const close = useCallback(() => setSelectedId(null), [])
 
@@ -61,8 +67,7 @@ export function Services() {
           {/* Card expandido */}
           <AnimatePresence mode="popLayout">
             {selected && (() => {
-              const idx = SERVICES.findIndex(s => s.id === selected.id)
-              const PngIconExp = PNG_ICONS[idx]
+              const PngIconExp = ICONS[selected.id]
               return (
                 <motion.article
                   key={`${selected.id}-expanded`}
@@ -138,8 +143,8 @@ export function Services() {
           </AnimatePresence>
 
           {/* Cards normais */}
-          {(selectedId ? others : SERVICES).map((svc) => {
-            const PngIcon = PNG_ICONS[SERVICES.findIndex(s => s.id === svc.id)]
+          {(selectedId ? others : services).map((svc) => {
+            const PngIcon = ICONS[svc.id]
             const isOther = !!selectedId
 
             return (
@@ -203,6 +208,12 @@ export function Services() {
               </motion.article>
             )
           })}
+
+          {/* Preenche as células vazias quando há serviços ocultos */}
+          {!selectedId && services.length % 2 === 1 && <div className="hidden sm:block lg:hidden bg-white" aria-hidden />}
+          {!selectedId && Array.from({ length: (3 - (services.length % 3)) % 3 }, (_, i) => (
+            <div key={i} className="hidden lg:block bg-white" aria-hidden />
+          ))}
         </motion.div>
 
         {/* Hint quando expandido */}

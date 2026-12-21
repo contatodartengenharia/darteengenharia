@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://darte.eng.br/sitemap.xml

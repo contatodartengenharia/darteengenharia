@@ -17,13 +17,14 @@ export function ContactForm() {
 
   const onSubmit = async (data: ContactSchema) => {
     try {
-      /* Formspree — substituir SEU_ID pelo ID real */
-      const res = await fetch('https://formspree.io/f/SEU_ID', {
+      const _gotcha = document.querySelector<HTMLInputElement>('input[name="_gotcha"]')?.value
+      const res = await fetch('/api/contact.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, _gotcha }),
       })
-      if (!res.ok) throw new Error('Falha no envio')
+      const result = await res.json()
+      if (!res.ok || !result.ok) throw new Error('Falha no envio')
       toast.success('Mensagem enviada! Entraremos em contato em breve.')
       reset()
     } catch {

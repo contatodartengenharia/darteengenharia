@@ -3,56 +3,7 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 import { X, Minus, Plus } from 'lucide-react'
 import { fadeUp, staggerContainer, scaleIn } from '@/animations/variants'
 import { CONTACT } from '@/data/services'
-
-// Cover images
-import img1 from '@/assets/images/experiencia/exp-sabor-da-terra.webp'
-import img2 from '@/assets/images/experiencia/exp-cobertura-praia-costa.webp'
-import img3 from '@/assets/images/experiencia/exp-area-lazer.webp'
-
-// Sabor da Terra gallery
-import sdt2 from '@/assets/images/experiencia/sabor-da-terra/exp-sabor-da-terra-BJ2cqtKJ2.webp'
-import sdt3 from '@/assets/images/experiencia/sabor-da-terra/gemini-2.5-flash-image_Um_angulo_de_cima-0.webp'
-
-// Cobertura Praia da Costa gallery
-import cpc2 from '@/assets/images/experiencia/cobertura-praia-costa/c2bc912b-1485-4404-8ec3-264a702a73b5.webp'
-import cpc3 from '@/assets/images/experiencia/cobertura-praia-costa/db97f41b-d437-4db9-b985-632f6f82747e.webp'
-
-// Área de Lazer gallery
-import al2 from '@/assets/images/experiencia/area-lazer/47efa51c-ea75-40d9-9f07-1efe11799d88.webp'
-import al3 from '@/assets/images/experiencia/area-lazer/cd6d6404-ce3d-4a0d-9e42-228cc7d4c676.webp'
-
-interface ProjectImage { src: string; alt: string }
-interface Project { id: string; title: string; images: ProjectImage[] }
-
-const PROJECTS: Project[] = [
-  {
-    id: 'sabor-da-terra',
-    title: 'Sabor da Terra',
-    images: [
-      { src: img1, alt: 'Fachada comercial do Sabor da Terra — vidro reflexivo e painéis brancos' },
-      { src: sdt2, alt: 'Sabor da Terra — detalhe da fachada' },
-      { src: sdt3, alt: 'Sabor da Terra — vista superior' },
-    ],
-  },
-  {
-    id: 'cobertura-praia-costa',
-    title: 'Cobertura na Praia da Costa',
-    images: [
-      { src: img2, alt: 'Varanda de cobertura com vigas de madeira e vista para o mar' },
-      { src: cpc2, alt: 'Cobertura Praia da Costa — interior' },
-      { src: cpc3, alt: 'Cobertura Praia da Costa — detalhe' },
-    ],
-  },
-  {
-    id: 'area-lazer',
-    title: 'Área de lazer',
-    images: [
-      { src: img3, alt: 'Área de lazer com piscina, deck em madeira e palmeiras' },
-      { src: al2, alt: 'Área de lazer — detalhe do deck' },
-      { src: al3, alt: 'Área de lazer — vista geral' },
-    ],
-  },
-]
+import { useContent } from '@/hooks/useContent'
 
 const ZOOM_MIN  = 1
 const ZOOM_MAX  = 3
@@ -77,7 +28,16 @@ export function Experience() {
   const imgContainerRef = useRef<HTMLDivElement>(null)
   const [containerSize, setContainerSize] = useState({ w: 0, h: 0 })
 
-  const selectedProject = PROJECTS.find(p => p.id === selectedId) ?? null
+  const { projects } = useContent()
+  const cards = projects.map(p => ({
+    id: p.id,
+    title: p.title,
+    images: [p.cover, ...p.gallery].map((src, i) => ({
+      src,
+      alt: `${p.title}${p.subtitle ? ` — ${p.subtitle}` : ''} (foto ${i + 1})`,
+    })),
+  }))
+  const selectedProject = cards.find(p => p.id === selectedId) ?? null
 
   // dragConstraints calculado manualmente porque dragConstraints={ref} usa o
   // tamanho CSS do elemento (sem scale), resultando em limite quase zero.
@@ -180,7 +140,7 @@ export function Experience() {
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
         >
-          {PROJECTS.map((project) => (
+          {cards.map((project) => (
             <motion.button
               key={project.id}
               variants={scaleIn}

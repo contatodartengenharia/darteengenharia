@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { scrollTo } from '@/hooks/useLenis'
+import { CONTACT } from '@/data/services'
 import logoImg from '@/assets/images/a7962e9d-75c5-4131-9087-7d1a78e0ec6f.jpg'
 
 const NAV_LINKS = [
@@ -111,7 +112,7 @@ export function Navbar() {
               </motion.a>
             ))}
             <motion.a
-              href="https://wa.me/5527999999999"
+              href={CONTACT.whatsappMsg}
               target="_blank" rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
