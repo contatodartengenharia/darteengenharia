@@ -5,6 +5,7 @@ import { Loader2, Send } from 'lucide-react'
 import { contactSchema, type ContactSchema } from './contact.schema'
 import { cn } from '@/lib/utils'
 
+/* Formulário compacto, sobre o fundo azul do rodapé. */
 export function ContactForm() {
   const {
     register,
@@ -33,41 +34,41 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Envie sua mensagem" className="flex flex-col gap-3">
       {/* honeypot — bots preenchem, humanos não */}
       <input type="text" name="_gotcha" tabIndex={-1} aria-hidden className="hidden" />
 
-      <Field label="Nome *" error={errors.name?.message}>
-        <input
-          {...register('name')}
-          placeholder="Seu nome"
-          className={inputCls(!!errors.name)}
-        />
-      </Field>
+      <p className="text-[0.62rem] tracking-[0.18em] uppercase text-white/45">Envie sua mensagem</p>
 
-      <Field label="E-mail *" error={errors.email?.message}>
-        <input
-          {...register('email')}
-          type="email"
-          placeholder="seu@email.com"
-          className={inputCls(!!errors.email)}
-        />
-      </Field>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Field error={errors.name?.message}>
+          <input
+            {...register('name')}
+            aria-label="Nome"
+            autoComplete="name"
+            placeholder="Seu nome"
+            className={inputCls(!!errors.name)}
+          />
+        </Field>
 
-      <Field label="Telefone" error={errors.phone?.message}>
-        <input
-          {...register('phone')}
-          type="tel"
-          placeholder="(27) 99999-9999"
-          className={inputCls(!!errors.phone)}
-        />
-      </Field>
+        <Field error={errors.email?.message}>
+          <input
+            {...register('email')}
+            type="email"
+            aria-label="E-mail"
+            autoComplete="email"
+            placeholder="Seu e-mail"
+            className={inputCls(!!errors.email)}
+          />
+        </Field>
+      </div>
 
-      <Field label="Mensagem *" error={errors.message?.message}>
+      <Field error={errors.message?.message}>
         <textarea
           {...register('message')}
-          rows={4}
-          placeholder="Descreva sua necessidade..."
+          rows={3}
+          aria-label="Mensagem"
+          placeholder="Mensagem"
           className={cn(inputCls(!!errors.message), 'resize-none')}
         />
       </Field>
@@ -75,33 +76,33 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn-navy mt-2 justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+        className="self-end inline-flex items-center gap-2 px-5 py-[0.6rem] rounded-[6px] bg-white text-navy text-[0.78rem] font-medium transition-colors duration-200 hover:bg-gold hover:text-white disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {isSubmitting
           ? <><Loader2 className="w-4 h-4 animate-spin" /> Enviando…</>
-          : <><Send className="w-4 h-4" /> Enviar Mensagem</>
+          : <><Send className="w-4 h-4" /> Enviar</>
         }
       </button>
     </form>
   )
 }
 
+// Texto de 16px no celular evita o zoom automático do iPhone ao tocar no campo.
 function inputCls(hasError: boolean) {
   return cn(
-    'w-full px-4 py-3 bg-white border rounded-[6px] font-body text-[0.9rem] text-[#2C2C2C]',
-    'placeholder:text-muted/60 outline-none transition-colors duration-200',
+    'w-full px-3 py-[0.6rem] bg-white/[0.06] border rounded-[6px] font-body text-[16px] sm:text-[0.82rem] text-white',
+    'placeholder:text-white/40 outline-none transition-colors duration-200',
     hasError
-      ? 'border-red-400 focus:border-red-500'
-      : 'border-border focus:border-navy'
+      ? 'border-red-300 focus:border-red-200'
+      : 'border-white/15 focus:border-gold'
   )
 }
 
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+function Field({ error, children }: { error?: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-[0.75rem] font-medium text-[#2C2C2C]/80">{label}</label>
       {children}
-      {error && <span className="text-[0.72rem] text-red-500">{error}</span>}
+      {error && <span role="alert" className="text-[0.7rem] text-red-300">{error}</span>}
     </div>
   )
 }

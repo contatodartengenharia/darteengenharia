@@ -10,6 +10,7 @@ function IgIcon() {
   )
 }
 import { scrollTo } from '@/hooks/useLenis'
+import { ContactForm } from '@/components/forms/ContactForm'
 import { CONTACT } from '@/data/services'
 import logoImg from '@/assets/images/a7962e9d-75c5-4131-9087-7d1a78e0ec6f.jpg'
 
@@ -25,55 +26,62 @@ export function Footer() {
   return (
     <footer id="contato" className="bg-navy pt-10 pb-8 text-white/70">
       <div className="container-app">
-        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-10 md:gap-16 items-center pb-8 border-b border-white/[0.08] mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_minmax(0,420px)] gap-10 md:gap-16 items-start pb-8 border-b border-white/[0.08] mb-6">
 
-          {/* Col 1 — Logo */}
-          <a href="#inicio" onClick={e => handleNav(e, '#inicio')} className="inline-flex items-center gap-[0.65rem]">
-            <img src={logoImg} alt="" width={38} height={38} className="rounded-[5px] opacity-85 object-contain" aria-hidden />
-            <div className="leading-[1.15]">
-              <span className="block font-display text-[1.1rem] font-semibold tracking-[0.04em] text-white">D'Arte</span>
-              <span className="block text-[0.52rem] tracking-[0.18em] uppercase text-white/40">Engenharia</span>
-            </div>
-          </a>
+          {/* Esquerda — marca, chamada e contatos */}
+          <div className="flex flex-col items-start gap-6">
+            {/* Logo */}
+            <a href="#inicio" onClick={e => handleNav(e, '#inicio')} className="inline-flex items-center gap-[0.65rem]">
+              <img src={logoImg} alt="" width={38} height={38} className="rounded-[5px] opacity-85 object-contain" aria-hidden />
+              <div className="leading-[1.15]">
+                <span className="block font-display text-[1.1rem] font-semibold tracking-[0.04em] text-white">D'Arte</span>
+                <span className="block text-[0.52rem] tracking-[0.18em] uppercase text-white/40">Engenharia</span>
+              </div>
+            </a>
 
-          {/* Col 2 — Texto CTA */}
-          <p className="text-[0.85rem] text-white/55 leading-[1.75] md:text-center">
-            Precisa de suporte técnico<span className="md:hidden"> </span><br className="hidden md:block" />
-            para seu imóvel ou obra?{' '}
-            <a
-              href={CONTACT.whatsappMsg}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/80 hover:text-gold transition-colors duration-200 underline underline-offset-2"
-            >
-              Fale conosco.
-            </a>
-          </p>
 
-          {/* Col 3 — Contatos */}
-          <nav aria-label="Contato" className="flex flex-col gap-[0.55rem]">
-            <a href={CONTACT.phoneHref} className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60 hover:text-gold transition-colors duration-200">
-              <Phone size={14} className="flex-shrink-0" aria-hidden />
-              {CONTACT.phone}
-            </a>
-            <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60 hover:text-gold transition-colors duration-200">
-              <Mail size={14} className="flex-shrink-0" aria-hidden />
-              {CONTACT.email}
-            </a>
-            <div className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60">
-              <MapPin size={14} className="flex-shrink-0" aria-hidden />
-              {CONTACT.region}
-            </div>
-            <a
-              href={CONTACT.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60 hover:text-gold transition-colors duration-200"
-            >
-              <IgIcon />
-              {CONTACT.instagramHandle}
-            </a>
-          </nav>
+            {/* Contatos */}
+            <nav aria-label="Contato" className="flex flex-col gap-[0.55rem]">
+              <a href={CONTACT.phoneHref} className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60 hover:text-gold transition-colors duration-200">
+                <Phone size={14} className="flex-shrink-0" aria-hidden />
+                {CONTACT.phone}
+              </a>
+              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60 hover:text-gold transition-colors duration-200">
+                <Mail size={14} className="flex-shrink-0" aria-hidden />
+                {CONTACT.email}
+              </a>
+              <div className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60">
+                <MapPin size={14} className="flex-shrink-0" aria-hidden />
+                {CONTACT.region}
+              </div>
+              <a
+                href={CONTACT.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-[0.55rem] text-[0.78rem] text-white/60 hover:text-gold transition-colors duration-200"
+              >
+                <IgIcon />
+                {CONTACT.instagramHandle}
+              </a>
+            </nav>
+          </div>
+
+          {/* Direita — formulário */}
+          <div className="flex flex-col gap-4">
+            <p className="text-[0.85rem] text-white/55 leading-[1.75]">
+              Precisa de suporte técnico<br />
+              para seu imóvel ou obra?{' '}
+              <a
+                href={CONTACT.whatsappMsg}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/80 hover:text-gold transition-colors duration-200 underline underline-offset-2"
+              >
+                Fale conosco.
+              </a>
+            </p>
+            <ContactForm />
+          </div>
         </div>
 
         {/* Links rápidos + copyright */}

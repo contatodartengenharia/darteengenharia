@@ -10,10 +10,6 @@ export const contactSchema = z.object({
     .string()
     .email('E-mail inválido')
     .max(150, 'E-mail muito longo'),
-  phone: z
-    .string()
-    .max(30, 'Telefone muito longo')
-    .optional(),
   message: z
     .string()
     .trim()
