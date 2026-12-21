@@ -1,0 +1,7 @@
+# A Vercel serve só a prévia do site. Ela não executa PHP, então a API e o painel ficam de fora.
+# (seed.json continua: é o conteúdo que o site mostra sem a API.)
+public/api/*.php
+public/admin
+public/.htaccess
+public/assets/.htaccess
+public/uploads/.htaccess
